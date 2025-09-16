@@ -1,0 +1,10 @@
+---
+- name: installed package like git
+  hosts: webservers
+  become: true
+  tasks:
+  -  name: install git pkg
+     yum:
+       name: git
+       state: installed
+

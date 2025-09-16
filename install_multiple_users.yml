@@ -1,0 +1,16 @@
+---
+- name: installing multiple users to all nodes
+  hosts: all
+  become: true
+  tasks:
+  - name: add list of users
+    user:
+      name: "{{ item }}"
+      state: present
+    with_items:
+      - jay
+      - john
+      - jenny
+      - karam
+      - mike
+

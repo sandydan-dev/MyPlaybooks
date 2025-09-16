@@ -1,0 +1,12 @@
+---
+- name: copy file from home directory
+  hosts: all
+  become: true
+  tasks:
+  - name: copy file,paste to other host
+    copy:
+      src: /home/ansadmin/index.html
+      dest: /home/ansadmin
+      owner: sandeep
+      mode: 0777
+

@@ -1,0 +1,28 @@
+---
+- name: store variable name instead of hard-coded
+  hosts: all
+  become: true
+  vars:
+    user: sunny
+    pkg: httpd
+  tasks:
+  - name: create a user name {{ user }} 
+    user:
+     name: "{{ user }}"
+     state: present
+
+  - name: install package {{ pkg }}
+    yum:
+      name: "{{ pkg }}"
+      state: present
+
+  - name: start service httpd
+    service:
+      name: "{{ pkg }}"
+      state: started 
+
+  - name: copy index file from server
+    copy:
+      src: /home/ansadmin/index.html  
+      dest: /var/www/html
+

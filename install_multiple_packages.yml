@@ -1,0 +1,10 @@
+---
+- name: installing multiple packages at a time in array format
+  hosts: webservers
+  become: true
+  tasks:
+  - name: intall many packages
+    yum: 
+      name: ['git','docker','tree','httpd']
+      state: installed
+

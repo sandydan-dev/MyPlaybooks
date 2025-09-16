@@ -1,0 +1,10 @@
+---
+- name: creating a directory
+  hosts: all
+  become: yes
+  tasks:
+  - name: create a new directory
+    file:
+      path: /home/ansadmin/dir1
+      state: directory
+
